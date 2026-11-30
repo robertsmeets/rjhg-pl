@@ -65,7 +65,7 @@ void yyerror(const char* y) { printf("yyerror : line_num %d\n",line_num); exit(-
     ProcedureNode *a_procedure;
     ProcedureNode *a_method;
     Assignment *an_assignment;
-    If *an_if;
+    AST* an_if;
     AST* a_return;
     While* a_while;
     AST *a_methodcall;
@@ -248,8 +248,21 @@ While:
    ;
 
 If:
-   IF Expression BSB { $$ = new If((Expression*) $2,(Statements*) $3,NULL); }
-  |IF Expression BSB ELSE BSB { $$ = new If((Expression*) $2,(Statements*) $3,(Statements*) $5); }
+   IF Expression BSB { 
+      AST *term = (AST*) malloc(sizeof(struct AST) + 2 * sizeof(void*));
+             term -> operand = AST_IF;
+             term -> data.intValue = 2;
+             term -> list[0] = $2;
+             term -> list[1] = $3;
+             $$ = term;}
+  |IF Expression BSB ELSE BSB { 
+      AST *term = (AST*) malloc(sizeof(struct AST) + 3 * sizeof(void*));
+             term -> operand = AST_IF;
+             term -> data.intValue = 3;
+             term -> list[0] = $2;
+             term -> list[1] = $3;
+             term -> list[2] = $5;
+             $$ = term;}
    ;
 
 Lhs:
