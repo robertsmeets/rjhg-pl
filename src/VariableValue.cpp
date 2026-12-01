@@ -23,7 +23,7 @@ void VariableValue::print(int level) {
 }
 
 void VariableValue::emit(CodeGenerator* cg, ProcedureNode* pn) {
-   map<string, uint16_t>* local_variables;
+   /* map<string, uint16_t>* local_variables;
    map<string, uint16_t>::iterator foundIter;
    vector<string>* parameters;
    vector<string>::iterator it2;
@@ -95,7 +95,7 @@ void VariableValue::emit(CodeGenerator* cg, ProcedureNode* pn) {
       }
       cg->emit(OPCODE_LOD, 0, offset, NULL); // LOD
    }
-
+*/
 }
 
 string VariableValue::stype() {

@@ -15,7 +15,7 @@ public:
    virtual ~MethodCall();
    void addSingleMethodCall(SingleMethodCall*);
    virtual void print(int);
-   virtual void emit(CodeGenerator*,ProcedureNode*);
+   virtual void emit(CodeGenerator*,AST*);
    virtual string stype();
    virtual void setTopLevel();
 };

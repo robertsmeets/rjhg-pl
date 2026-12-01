@@ -18,7 +18,8 @@ void Assignment::print(int level) {
    expression->print(level+1);
 }
 
-void Assignment::emit(CodeGenerator* cg, ProcedureNode* pn) {
+void Assignment::emit(CodeGenerator* cg, AST* pn) {
+	/*
    //
    // emit the calculation instructions
    //
@@ -73,8 +74,8 @@ void Assignment::emit(CodeGenerator* cg, ProcedureNode* pn) {
         cg->emit(OPCODE_STO, 0, offset, this);
       }
      }
+ */
   }
-  
   string Assignment::stype()
 {
    return "Assignment";

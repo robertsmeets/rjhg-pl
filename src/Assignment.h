@@ -16,7 +16,7 @@ public:
    Assignment(VariableValue*,Expression*);
    virtual ~Assignment();
    void print(int);
-   virtual void emit(CodeGenerator*,ProcedureNode*);
+   virtual void emit(CodeGenerator*,AST*);
    virtual string stype();
    virtual void setTopLevel();
 };

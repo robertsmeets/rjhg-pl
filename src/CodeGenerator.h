@@ -15,6 +15,7 @@
 #include <cstring>
 #include <unordered_map>
 #include <gc.h>
+#include "ast.h"
 
 #include "ClassDefinition.h"
 #include "DebugInfo.h"
@@ -40,15 +41,15 @@ class CodeGenerator {
   char* codebuffer;
   uint16_t here;
   uint16_t codesize;
-  ProgramNode* pn;
+  AST* pn;
   DebugInfo* di;
 public:
   CodeGenerator();
   virtual ~CodeGenerator();
   char* getCodeBuffer();
   uint16_t getHere();
-  ProgramNode* getProgramNode();
-  void start(ProgramNode*, DebugInfo*, bool);
+  AST* getProgramNode();
+  void start(AST*, DebugInfo*, bool);
   void start_proc(ProcedureNode*);
   void emit(char, unsigned short int, unsigned short int, Expression*);
   void emitOperation(char, Expression*);

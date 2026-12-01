@@ -29,12 +29,12 @@ string MethodCall::stype() { return "MethodCall"; }
  * emit bytecode for this
  *
  **/
-void MethodCall::emit(CodeGenerator* cg, ProcedureNode* pn)
+void MethodCall::emit(CodeGenerator* cg, AST* pn)
 {
    //
    // put the parameters on the stack
    //
-   vector<Expression*> expressions = arguments->getExpressions();
+/*   vector<Expression*> expressions = arguments->getExpressions();
    for (auto it=expressions.begin();it != expressions.end();++it)
    {
       (*it)->emit(cg, pn);
@@ -46,7 +46,7 @@ void MethodCall::emit(CodeGenerator* cg, ProcedureNode* pn)
    //
    // add a call
    //
-   cg->emit(OPCODE_MCL,cg->getProgramNode()->getMethodNumber(name),expressions.size(),NULL);
+   cg->emit(OPCODE_MCL,cg->getProgramNode()->getMethodNumber(name),expressions.size(),NULL); */
 }
 
 

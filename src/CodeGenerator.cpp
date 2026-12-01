@@ -28,13 +28,13 @@ char* CodeGenerator::getCodeBuffer() {
    return codebuffer;
 }
 
-ProgramNode* CodeGenerator::getProgramNode()
+AST* CodeGenerator::getProgramNode()
 {
    return pn;
 }
 
-void CodeGenerator::start(ProgramNode* a_pn, DebugInfo* a_di,bool debug) {
-   pn=a_pn;
+void CodeGenerator::start(AST* a_pn, DebugInfo* a_di,bool debug) {
+   /* pn=a_pn;
    //
    // emit a magic number
    //
@@ -180,7 +180,7 @@ void CodeGenerator::start(ProgramNode* a_pn, DebugInfo* a_di,bool debug) {
          *((char*) codebuffer + the_index) = a_method->getLocalVariables()->size();
          the_index++;
       }
-   }
+   } */
 }
 
 //
@@ -295,7 +295,7 @@ void CodeGenerator::addCallAddress(uint16_t address, string proc_name) {
 void CodeGenerator::addCallToProc(string name, Expression* s) {
    //
    //
-   ClassDefinition* a_class = pn->getClass(name);
+   /* ClassDefinition* a_class = pn->getClass(name);
    if (a_class != NULL) {
       //
       // it's a class constructor
@@ -316,13 +316,13 @@ void CodeGenerator::addCallToProc(string name, Expression* s) {
          //
          addCallToProcedure(name, s);
       }
-   }
+   } */
 }
 
 void CodeGenerator::addCallToMethod(string method_name, ProcedureNode* procn, Expression* s) {
    //
    //
-   emit(OPCODE_MCL, pn->getMethodNumber(method_name), procn->getParameters()->size(), s);
+   // emit(OPCODE_MCL, pn->getMethodNumber(method_name), procn->getParameters()->size(), s);
 }
 
 void CodeGenerator::addCallToClassConstructor(ClassDefinition* cd, Expression* s) {
@@ -366,7 +366,7 @@ void CodeGenerator::addCallToProcedure(string procedure_name, Expression* s)
 }
 
 Expression* CodeGenerator::procDefined(string procedure_name) {
-   vector<ProcedureNode*> procedures = pn->getProcedures();
+   /* vector<ProcedureNode*> procedures = pn->getProcedures();
    for (vector<ProcedureNode*>::iterator it = procedures.begin();
          it != procedures.end(); ++it) {
       ProcedureNode* a_proc = *it;
@@ -374,7 +374,7 @@ Expression* CodeGenerator::procDefined(string procedure_name) {
       if (pname == procedure_name) {
          return (Expression*) a_proc;
       }
-   }
+   } */
    return NULL;
 }
 
@@ -388,5 +388,6 @@ char* CodeGenerator::allot(int size)
 
 ClassDefinition* CodeGenerator::getClassDefinition(string name)
 {
-   return pn->getClass(name);
+   return NULL;
+   //return pn->getClass(name);
 }

@@ -37,7 +37,7 @@ void ProcedureCall::emit(CodeGenerator* cg, ProcedureNode* pn)
    //
    // put the parameters on the stack
    //
-   vector<Expression*> expressions = expressionlist->getExpressions();
+   /*vector<Expression*> expressions = expressionlist->getExpressions();
    for (auto it=expressions.begin();it != expressions.end();++it)
    {
       (*it)->emit(cg,pn);
@@ -50,7 +50,7 @@ void ProcedureCall::emit(CodeGenerator* cg, ProcedureNode* pn)
    else
    {
       addCallToProcedure(cg,name);
-   }
+   } */
 }
 
 void ProcedureCall::addCallToProcedure(CodeGenerator* cg, string procedure_name) 
@@ -59,7 +59,7 @@ void ProcedureCall::addCallToProcedure(CodeGenerator* cg, string procedure_name)
    // determine if procedure_name was defined
    // in the program code, if not it's a dynamic call
    //
-   Expression* proc = cg->procDefined(procedure_name);
+   /* Expression* proc = cg->procDefined(procedure_name);
    if (proc != NULL) {
       //
       // add room for the local variables.
@@ -107,7 +107,7 @@ void ProcedureCall::addCallToProcedure(CodeGenerator* cg, string procedure_name)
       {
          cg->emitByte(OPCODE_DRP);
       }
-   }
+   } */
 }
 
 

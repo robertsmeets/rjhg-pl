@@ -1,3 +1,6 @@
+#ifndef AST_H_ 
+#define AST_H_ 
+
 /**
  * constants and definitions for AST
  *
@@ -43,3 +46,6 @@ struct AST {
     void* four;
     void* list[];
 };
+
+#endif
+

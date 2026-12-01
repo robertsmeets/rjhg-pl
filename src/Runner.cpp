@@ -15,19 +15,20 @@ int Runner::compile_run(string filename,bool debug)
 
 int Runner::compile_run_string(char* buffer,bool debug)
 {  
-   if (debug) printf("--------------------- in compile_run_string()\n");
+   /* if (debug) printf("--------------------- in compile_run_string()\n");
    CodeGenerator* cg = new CodeGenerator();
    if (glob == NULL)
    {
-      glob = new ProgramNode();
+      glob = new struct AST();
    }
-   glob->clearStatements();
+   printf("Some code commented out");
+   //glob->clearStatements();
    char buffer2[100];
    memcpy(buffer2,buffer,strlen(buffer)+1);
    yy_scan_string(buffer2); 
    int result = yyparse();
    if(debug){glob->print(0);}
-   glob->findMain();
+   //glob->findMain();
    cg->start(glob,NULL, debug);
    //
    // start interpreting
@@ -37,14 +38,14 @@ int Runner::compile_run_string(char* buffer,bool debug)
       //Disassembler d ; 
       //d.start(cg->getCodeBuffer(),cg->getHere());
    }
-   CI_start(debug);
+   CI_start(debug); */
    return 0;
 }
 
 
 void Runner::compile_with_system(CodeGenerator* cg, string filename, bool debug)
 {
-   glob = new ProgramNode();
+   /* glob = new ProgramNode();
    compile("system/helement.src",debug);
    compile("system/hashtable.src",debug);
    compile(filename,debug);
@@ -54,7 +55,7 @@ void Runner::compile_with_system(CodeGenerator* cg, string filename, bool debug)
    if (debug) {
       Disassembler d; 
       d.start(cg->getCodeBuffer(),cg->getHere());
-   }
+   } */
 }
 
 

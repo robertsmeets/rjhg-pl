@@ -60,31 +60,31 @@ void yyerror(const char* y) { printf("yyerror : line_num %d\n",line_num); exit(-
 %union
 {
     char* sval;
-    ProgramNode *a_program;
-    ClassDefinition *a_class;
-    ProcedureNode *a_procedure;
-    ProcedureNode *a_method;
-    Assignment *an_assignment;
+    AST *a_program;
+    AST *a_class;
+    AST *a_procedure;
+    AST *a_method;
+    AST *an_assignment;
     AST* an_if;
     AST* a_return;
-    While* a_while;
+    AST* a_while;
     AST *a_methodcall;
-    ProcedureCall *a_procedurecall;
+    AST *a_procedurecall;
     AST *an_expressionlist;
     AST *an_expression;
-    Statements *a_statements;
-    CommaSeparated *a_comma_separated;
+    AST *a_statements;
+    AST *a_comma_separated;
     AST *a_literal;
-    VariableValue *a_variablevalue;
+    AST *a_variablevalue;
+    AST* a_printnode;
+    AST *an_extern;
+    AST* ast;
     char* Integer;
     double Double;
     char* Boolean;
     char* String;
-    AST* a_printnode;
-    Extern *an_extern;
     char* an_estring;
     void* nullid;
-    AST* ast;
 };
 
 %token IDENTIFIER
@@ -140,7 +140,7 @@ void yyerror(const char* y) { printf("yyerror : line_num %d\n",line_num); exit(-
 
 /*
 
-%parse-param {ProgramNode *glob}
+%parse-param {AST *glob}
 %parse-param {char **errmsg}
 
 
@@ -185,40 +185,77 @@ Program:
    ;
 
 Highlevelblock:
-    Class { glob->addClass($1);}
-   |Procedure { glob->addProcedure($1);}
-   |Method { glob->addMethodDefinition($1);}
-   |Extern { glob->addExtern($1); }
-   |Statements {glob->addStatements($1); }
-    {$$=glob;};
+    Class {
+      AST *term = (AST*) malloc(sizeof(struct AST));
+      term -> operand = AST_CLASSDEFINITION;
+      term -> two = $1;
+      glob -> list[0] = term;
+      }
+   |Procedure {
+      AST *term = (AST*) malloc(sizeof(struct AST));
+      term -> operand = AST_PROCEDURECALL;
+      term -> two = $1;
+      glob -> list[0] = term; }
+   |Method {
+      AST *term = (AST*) malloc(sizeof(struct AST));
+      term -> operand = AST_METHODCALL;
+      term -> two = $1;
+      glob -> list[0] = term; }
+   |Extern {
+      AST *term = (AST*) malloc(sizeof(struct AST));
+      term -> operand = AST_EXTERN;
+      term -> two = $1;
+      glob -> list[0] = term; }
+   |Statements {
+      AST *term = (AST*) malloc(sizeof(struct AST));
+      term -> operand = AST_STATEMENTS;
+      term -> two = $1;
+      glob -> list[0] = term; }
 
 Procedure:
-   PROCEDURE IDENTIFIER LPAREN CommaSeparated RPAREN BSB  {$$=new ProcedureNode("",$2,$4,$6);} ;
+   PROCEDURE IDENTIFIER LPAREN CommaSeparated RPAREN BSB
+ /* ProcedureNode("",$2,$4,$6) */
+      { AST *term = (AST*) malloc(sizeof(struct AST));
+      term -> operand = AST_PROCEDURECALL;
+      term -> two = $2;
+      $$ = term;}
 
 Class:
    CLASS IDENTIFIER BLOCK CommaSeparated ENDBLOCK
-    {  $$ = new ClassDefinition($2,$4);};
+    /*  $$ = new ClassDefinition($2,$4) */
+      { AST *term = (AST*) malloc(sizeof(struct AST));
+      term -> operand = AST_CLASSDEFINITION;
+      term -> two = $2;
+      $$ = term;}
 
 Extern:
    EXTERN IDENTIFIER ESTRING SEMICOL
-    { $$ = new Extern($2,$3); };
+    /* new Extern($2,$3) */
+      { AST *term = (AST*) malloc(sizeof(struct AST));
+      term -> operand = AST_EXTERN;
+      term -> two = $2;
+      $$ = term;}
 
 Method:
-   METHOD IDENTIFIER POINT IDENTIFIER LPAREN CommaSeparated RPAREN BSB  {  $$ = new ProcedureNode($2,$4,$6,$8);};
-
+   METHOD IDENTIFIER POINT IDENTIFIER LPAREN CommaSeparated RPAREN BSB
+    /*  $$ = new ProcedureNode($2,$4,$6,$8); */
+      { AST *term = (AST*) malloc(sizeof(struct AST));
+      term -> operand = AST_METHODCALL;
+      term -> two = $2;
+      $$ = term;}
 Statements:
    Statement {
       AST *term = (AST*) malloc(sizeof(struct AST));
       term -> operand = AST_STATEMENTS;
       term -> two = $1;
-      $$ = (Statements*) term;}
+      $$ = term;}
    |Statements SEMICOL Statement {
       AST* term = (AST*) $1;
       int size = term->data.intValue + 1;
       AST* newloc = (AST*) realloc(term, sizeof(struct AST)  + size * sizeof(void*));
       newloc -> data.intValue = size;
       newloc -> list[size-1] = $3;
-      $$ = (Statements*) newloc; }
+      $$ = newloc; }
    |Statements SEMICOL { $$=$1; }
    ;
 
@@ -228,7 +265,14 @@ BSB:
 
 Assignment:
    Lhs EQUALS Expression
-    { $$ = new Assignment((VariableValue*) $1, (Expression*) $3);};
+    {
+      AST *term = (AST*) malloc(sizeof(struct AST));
+      term -> operand = AST_ASSIGNMENT;
+      term -> two = $1;
+      term -> three = $3;
+      $$ = term;}
+
+
 
 Return:
    RETURN Expression {
@@ -244,18 +288,23 @@ Return:
    ;
 
 While:
-   WHILE Expression BSB { $$ = new While((Expression*) $2,(Statements*) $3); }
+   WHILE Expression BSB {
+      AST *term = (AST*) malloc(sizeof(struct AST));
+      term -> operand = AST_WHILE;
+      term -> two = $2;
+      term -> three = $3;
+      $$ = term;}
    ;
 
 If:
-   IF Expression BSB { 
+   IF Expression BSB {
       AST *term = (AST*) malloc(sizeof(struct AST) + 2 * sizeof(void*));
              term -> operand = AST_IF;
              term -> data.intValue = 2;
              term -> list[0] = $2;
              term -> list[1] = $3;
              $$ = term;}
-  |IF Expression BSB ELSE BSB { 
+  |IF Expression BSB ELSE BSB {
       AST *term = (AST*) malloc(sizeof(struct AST) + 3 * sizeof(void*));
              term -> operand = AST_IF;
              term -> data.intValue = 3;
@@ -270,7 +319,7 @@ Lhs:
       AST *term = (AST*) malloc(sizeof(struct AST));
              term -> operand = AST_VARIABLEVALUE;
              term -> two = $1;
-             $$ = (VariableValue*) term;}
+             $$ = term;}
 
 ProcedureCall:
    IDENTIFIER LPAREN ExpressionList RPAREN  {
@@ -278,7 +327,7 @@ ProcedureCall:
       term -> operand = AST_PROCEDURECALL;
       term -> two = $1;
       term -> three = $3;
-      $$ = (ProcedureCall*) term;}
+      $$ = term;}
 
 ExpressionList:
     /* empty */ {
@@ -473,10 +522,24 @@ Literal:
    ;
 
 CommaSeparated:
-         /* empty */ {$$=new CommaSeparated();}
-   |IDENTIFIER {$$=new CommaSeparated();$$->addIdentifier($1);}
-   |CommaSeparated COMMA IDENTIFIER {$$ = $1; $1->addIdentifier($3);}
-     ;
+         /* empty */ {
+             AST *term = (AST*) malloc(sizeof(struct AST));
+             term -> operand = AST_COMMASEPARATED ;
+             $$ = term; }
+   |IDENTIFIER {
+             AST *term = (AST*) malloc(sizeof(struct AST));
+             term -> operand = AST_COMMASEPARATED ;
+             term -> data.intValue = 1;
+             term -> list[0] = $1;
+             $$ = term; }
+   |CommaSeparated COMMA IDENTIFIER {
+      AST* term = $1;
+      int size = term->data.intValue + 1;
+      AST* newloc = (AST*) realloc(term, sizeof(struct AST)  + size * sizeof(void*));
+      newloc -> data.intValue = size;
+      newloc -> list[size-1] = $3;
+      $$ = newloc; }
+;
 
 
 %%

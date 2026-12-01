@@ -12,6 +12,7 @@
 #include "Literal.h"
 #include "ProcedureCall.h"
 #include "MethodCall.h"
+#include "ast.h"
 
 using namespace std;
  
@@ -20,9 +21,9 @@ int yyparse();
 int yy_scan_string ( const char *yy_str  );
 
 #ifdef  MAIN_FILE
-ProgramNode* glob;
+AST* glob;
 #else
-extern ProgramNode* glob;
+extern AST* glob;
 #endif
 
 extern "C" void CI_init(char*);
