@@ -555,7 +555,7 @@ int main(int argc, char* argv[]) {
    //
    setvbuf(stdout, NULL, _IONBF, 0);
    GC_INIT();
-   //yydebug=1;
+   yydebug=1;
    if (argc == 2)
    {
       if (strcmp(argv[1],"t") == 0)

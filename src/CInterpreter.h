@@ -1,5 +1,5 @@
 /*
- * CInterpreter.h
+ * cinterpreter.h
  *
  *  Created on: Dec 11, 2014
  *      Author: robert

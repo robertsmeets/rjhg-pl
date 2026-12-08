@@ -1,5 +1,15 @@
+/**
+ *
+ * example program
+ *
+ */
+
+ /*
+ * main 
+ *
+ */
 proc main()
 {
-   print "Hello World";
+print "HELLO"
 }
 

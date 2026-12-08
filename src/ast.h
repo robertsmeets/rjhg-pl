@@ -29,6 +29,7 @@
 #define AST_WHILE 22
 
 #include <stdbool.h>
+#include <stdio.h>
 
 union ASTdata {
         int intValue;
@@ -38,6 +39,8 @@ union ASTdata {
     };
 
 
+typedef struct AST AST ;
+
 struct AST {
     char operand;
     union ASTdata data;
@@ -46,6 +49,9 @@ struct AST {
     void* four;
     void* list[];
 };
+
+
+void print_ast(AST*);
 
 #endif
 

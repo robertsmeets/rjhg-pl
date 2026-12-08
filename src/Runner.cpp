@@ -15,11 +15,11 @@ int Runner::compile_run(string filename,bool debug)
 
 int Runner::compile_run_string(char* buffer,bool debug)
 {  
-   /* if (debug) printf("--------------------- in compile_run_string()\n");
-   CodeGenerator* cg = new CodeGenerator();
+   if (debug) printf("--------------------- in compile_run_string()\n");
+   // CodeGenerator* cg = new CodeGenerator();
    if (glob == NULL)
    {
-      glob = new struct AST();
+      glob = (AST*) malloc(sizeof(struct AST));
    }
    printf("Some code commented out");
    //glob->clearStatements();
@@ -27,8 +27,10 @@ int Runner::compile_run_string(char* buffer,bool debug)
    memcpy(buffer2,buffer,strlen(buffer)+1);
    yy_scan_string(buffer2); 
    int result = yyparse();
-   if(debug){glob->print(0);}
+//   if(debug){print_ast(glob);}
    //glob->findMain();
+
+  /*
    cg->start(glob,NULL, debug);
    //
    // start interpreting
