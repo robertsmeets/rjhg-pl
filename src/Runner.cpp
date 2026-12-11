@@ -3,8 +3,11 @@
 
 int Runner::compile_run(string filename,bool debug)
 {  
+   printf("--- compile_run_string() debug is %b\n", debug);
    CodeGenerator* cg = new CodeGenerator();
+   if (debug) printf("before compile_with_system()\n");
    compile_with_system(cg, filename, debug);
+   if (debug) printf("after compile_with_system()\n");
    //
    // start interpreting
    //
@@ -20,8 +23,9 @@ int Runner::compile_run_string(char* buffer,bool debug)
    if (glob == NULL)
    {
       glob = (AST*) malloc(sizeof(struct AST));
+      glob -> operand = AST_STATEMENTS;
+      glob -> listsize = 0;
    }
-   printf("Some code commented out");
    //glob->clearStatements();
    char buffer2[100];
    memcpy(buffer2,buffer,strlen(buffer)+1);
@@ -47,17 +51,23 @@ int Runner::compile_run_string(char* buffer,bool debug)
 
 void Runner::compile_with_system(CodeGenerator* cg, string filename, bool debug)
 {
-   /* glob = new ProgramNode();
-   compile("system/helement.src",debug);
-   compile("system/hashtable.src",debug);
+   if (glob == NULL)
+   {
+      glob = (AST*) malloc(sizeof(struct AST));
+      glob -> operand = AST_STATEMENTS;
+      glob -> listsize = 0;
+   }
+   //compile("system/helement.src",debug);
+   //compile("system/hashtable.src",debug);
    compile(filename,debug);
-   glob->findMain();
-   if(debug){glob->print(0);}
-   cg->start(glob,NULL, debug);
-   if (debug) {
-      Disassembler d; 
-      d.start(cg->getCodeBuffer(),cg->getHere());
-   } */
+   print_ast(glob);
+   //glob->findMain();
+   //if(debug){glob->print(0);}
+   //cg->start(glob,NULL, debug);
+   //if (debug) {
+      //Disassembler d; 
+      //d.start(cg->getCodeBuffer(),cg->getHere());
+   //} 
 }
 
 

@@ -47,11 +47,12 @@ struct AST {
     void* two;
     void* three;
     void* four;
+    int listsize;
     void* list[];
 };
 
 
-void print_ast(AST*);
+// void print_ast(AST*);
 
 #endif
 

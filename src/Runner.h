@@ -12,7 +12,6 @@
 #include "Literal.h"
 #include "ProcedureCall.h"
 #include "MethodCall.h"
-#include "ast.h"
 
 using namespace std;
  
@@ -28,6 +27,7 @@ extern AST* glob;
 
 extern "C" void CI_init(char*);
 extern "C" void CI_start(bool);
+extern "C" void print_ast(AST*);
 
 class Runner {
 

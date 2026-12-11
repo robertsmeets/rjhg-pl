@@ -1,5 +1,0 @@
-/mnt/e/github/rjhg-pl/src/CMakeFiles/myparser.dir
-/mnt/e/github/rjhg-pl/src/CMakeFiles/interpret.dir
-/mnt/e/github/rjhg-pl/src/CMakeFiles/YaccParser.dir
-/mnt/e/github/rjhg-pl/src/CMakeFiles/edit_cache.dir
-/mnt/e/github/rjhg-pl/src/CMakeFiles/rebuild_cache.dir
